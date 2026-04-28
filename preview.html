@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASHGLOW Skincare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family: 'Montserrat', sans-serif;}
+    body {
+      background-color: #ffc0cb; /* Background solid pink */
+      color:#333;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    a {text-decoration:none; color:inherit;}
+    .container {max-width:1000px; margin:0 auto; padding:20px;}
+
+    /* Profil */
+    .profile {text-align:center; padding:60px 20px; opacity:0; transform:translateY(30px); transition:1s;}
+    .profile img {width:160px; height:160px; border-radius:50%; object-fit:cover; margin-bottom:20px; border:3px solid #fff; transition:0.3s;}
+    .profile img:hover {transform:scale(1.05);}
+    .profile h1 {font-size:36px; color:#fff; margin-bottom:10px;}
+    .profile p {font-size:18px; color:#fff; max-width:600px; margin:0 auto;}
+
+    /* Deskripsi */
+    .description {text-align:center; padding:60px 20px; opacity:0; transform:translateY(30px); transition:1s;}
+    .description h2 {font-size:30px; color:#fff; margin-bottom:20px;}
+    .description p {font-size:16px; color:#fff; max-width:700px; margin:0 auto;}
+
+    /* CTA Buttons */
+    .cta {text-align:center; padding:60px 20px; opacity:0; transform:translateY(30px); transition:1s;}
+    .cta button {margin:10px; padding:15px 25px; font-size:16px; border:none; border-radius:8px; cursor:pointer; transition:0.3s; box-shadow:0 4px 12px rgba(0,0,0,0.2);}
+    .cta button.shopee {background-color:#ff5722; color:#fff;}
+    .cta button.tiktok {background-color:#000; color:#fff;}
+    .cta button.instagram {background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); color:#fff;}
+    .cta button.whatsapp {background-color:#25d366; color:#fff;}
+    .cta button.email {background-color:#fdd835; color:#333;}
+    .cta button:hover {transform:scale(1.05); opacity:0.9;}
+
+    /* Testimoni Slider + Thumbnail */
+    .testimonials {padding:60px 20px; text-align:center; opacity:0; transform:translateY(30px); transition:1s;}
+    .testimonials h2 {font-size:30px; color:#fff; margin-bottom:40px;}
+    .slider {position:relative; max-width:800px; margin:0 auto; overflow:hidden; border-radius:12px; background:#fff; padding:20px;}
+    .slides {display:flex; transition:0.5s;}
+    .slides img {width:100%; border-radius:12px; flex-shrink:0; cursor:pointer;}
+    .thumbnails {display:flex; justify-content:center; margin-top:15px; gap:10px;}
+    .thumbnails img {width:80px; height:80px; object-fit:cover; border-radius:8px; cursor:pointer; border:2px solid transparent; transition:0.3s;}
+    .thumbnails img.active {border-color:#ff69b4;}
+
+    /* Lightbox */
+    #lightbox {display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:1000;}
+    #lightbox img {max-width:90%; max-height:80%; border-radius:12px;}
+    #lightbox:target {display:flex;}
+
+    /* Footer */
+    footer {text-align:center; padding:30px 20px; color:#fff;}
+
+    /* Animasi masuk */
+    .visible {opacity:1; transform:translateY(0);}
+
+    /* Responsive */
+    @media(max-width:768px){
+      .cta button {width:80%; margin:10px 0;}
+      .thumbnails img {width:60px; height:60px;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Profil -->
+  <section class="profile" id="profile">
+    <img src="profile.jpg" alt="ASHGLOW Logo">
+    <h1>ASHGLOW Skincare</h1>
+    <p>Brand skincare lokal yang membantu kulit tampak cerah, lembap, kenyal, dan sehat terawat setiap hari.</p>
+  </section>
+
+  <!-- Deskripsi -->
+  <section class="description" id="description">
+    <h2>Tentang Bisnis Kami</h2>
+    <p>Rangkaian skincare lengkap mulai dari face wash, toner, serum, day cream, night cream, hingga Red Jelly Glowing. Difomulasikan untuk mencerahkan, melembapkan, menenangkan kulit, dan merawat skin barrier.</p>
+  </section>
+
+  <!-- CTA Buttons -->
+  <section class="cta" id="cta">
+    <button class="shopee" onclick="window.open('https://shopee.co.id','_blank')">Shopee</button>
+    <button class="tiktok" onclick="window.open('https://www.tiktok.com/@ashglow','_blank')">TikTok</button>
+    <button class="instagram" onclick="window.open('https://www.instagram.com/ashglow','_blank')">Instagram</button>
+    <button class="whatsapp" onclick="window.open('https://wa.me/628123456789','_blank')">WhatsApp</button>
+    <button class="email" onclick="window.location.href='mailto:info@ashglow.com'">Email</button>
+  </section>
+
+  <!-- Testimoni Slider + Thumbnail -->
+  <section class="testimonials" id="testimonials">
+    <h2>Hasil Testimoni Pelanggan</h2>
+    <div class="slider">
+      <div class="slides" id="slides">
+        <img src="testimoni1.jpg" alt="Testimoni 1">
+        <img src="testimoni2.jpg" alt="Testimoni 2">
+        <img src="testimoni3.jpg" alt="Testimoni 3">
+        <img src="testimoni4.jpg" alt="Testimoni 4">
+      </div>
+      <div class="thumbnails" id="thumbnails">
+        <img src="testimoni1.jpg" class="active" alt="thumb1">
+        <img src="testimoni2.jpg" alt="thumb2">
+        <img src="testimoni3.jpg" alt="thumb3">
+        <img src="testimoni4.jpg" alt="thumb4">
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <img src="testimoni1.jpg" alt="Testimoni besar" id="lightbox-img">
+</div>
+
+<footer>
+  &copy; 2026 ASHGLOW Skincare. All rights reserved.
+</footer>
+
+<script>
+  // Animasi masuk saat scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {threshold:0.1});
+  document.querySelectorAll('.profile, .description, .cta, .testimonials').forEach(el=>{
+    observer.observe(el);
+  });
+
+  // Slider otomatis + thumbnail
+  const slides = document.getElementById('slides');
+  const thumbnails = document.querySelectorAll('#thumbnails img');
+  const totalSlides = slides.children.length;
+  let index = 0;
+  function showSlide(i){
+    slides.style.transform = `translateX(-${i * 100}%)`;
+    thumbnails.forEach(t => t.classList.remove('active'));
+    thumbnails[i].classList.add('active');
+  }
+  thumbnails.forEach((thumb, i) => {
+    thumb.addEventListener('click', () => {
+      index = i;
+      showSlide(index);
+    });
+  });
+  setInterval(() => {
+    index = (index + 1) % totalSlides;
+    showSlide(index);
+  }, 4000);
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const slideImgs = document.querySelectorAll('.slides img');
+  slideImgs.forEach(img => {
+    img.addEventListener('click', e => {
+      lightbox.style.display = 'flex';
+      lightboxImg.src = e.target.src;
+    });
+  });
+  lightbox.addEventListener('click', e => {
+    if(e.target !== lightboxImg){
+      lightbox.style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
